@@ -213,6 +213,8 @@ async function modalAddGallery() {
     fileInput.id = 'image';
     fileInput.accept = 'image/*';
     fileInput.classList.add('fileInput');
+    fileInput.setAttribute("onchange", "previewFile()");
+
     fileInputButton.appendChild(fileInput);
 
     fileInputContainer.appendChild(fileInputButton);
@@ -289,4 +291,26 @@ async function modalAddGallery() {
             }
         }
     });
+}
+
+function previewFile() {
+    const file = document.getElementById("image").files[0];
+    const fileInputContainer = document.querySelector(".fileInputContainer");
+
+    fileInputContainer.innerHTML = "";
+    const preview = document.createElement("img");
+    fileInputContainer.appendChild(preview);
+
+    const reader = new FileReader();
+
+    reader.addEventListener(
+        "load",
+        () => {
+            preview.src = reader.result;
+        },
+        false,
+    );
+    if (file) {
+        reader.readAsDataURL(file);
+    }
 }
