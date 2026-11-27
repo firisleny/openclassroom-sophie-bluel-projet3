@@ -202,17 +202,18 @@ async function modalAddGallery() {
     const fileInputContainer = document.createElement("div");
     fileInputContainer.classList.add("fileInputContainer");
 
-    fileInputContainer.innerHTML = '<i class="fa-regular fa-image"></i>';
+    fileInputContainer.innerHTML = '<i class="fa-regular fa-image etape1"></i>';
 
     const fileInputButton = document.createElement('button');
     fileInputButton.innerHTML = '<i class="fa-solid fa-plus"></i> Ajouter photo';
+    fileInputButton.classList.add('etape1');
 
     const fileInput = document.createElement('input');
     fileInput.type = 'file';
     fileInput.name = 'image';
     fileInput.id = 'image';
     fileInput.accept = 'image/*';
-    fileInput.classList.add('fileInput');
+    fileInput.classList.add('fileInput', 'etape1');
     fileInput.setAttribute("onchange", "previewFile()");
 
     fileInputButton.appendChild(fileInput);
@@ -221,6 +222,7 @@ async function modalAddGallery() {
 
     const fileDescription = document.createElement('p');
     fileDescription.textContent = 'jpg, png : 4mo max';
+    fileDescription.classList.add('etape1');
     fileInputContainer.appendChild(fileDescription);
 
     modalBody.appendChild(fileInputContainer);
@@ -265,25 +267,24 @@ async function modalAddGallery() {
     addButton.addEventListener('click', async () => {
         const token = sessionStorage.getItem('token');
         if (token) {
-            getFileInput = document.getElementById("image");
+            getFileInput = document.querySelector(".fileInput").files[0];
             getTitleInput = document.getElementById("title");
             getCategoryInput = document.getElementById("category");
+
+            const formData = new FormData();
+
+            formData.append("image", getFileInput);
+            formData.append("title", getTitleInput.value);
+            formData.append("category", getCategoryInput.value);
 
             const response = await fetch(`http://localhost:5678/api/works`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`
                 },
-                body: JSON.stringify({
-                    image: getFileInput.files[0].name,
-                    title: getTitleInput.value,
-                    category: getCategoryInput.value
-                })
+                body: formData
             });
             if (response.ok) {
-                getFileInput.value("");
-                getTitleInput.value("");
-                getCategoryInput.value("");
 
                 galleryUpdate("");
             } else {
@@ -296,9 +297,14 @@ async function modalAddGallery() {
 function previewFile() {
     const file = document.getElementById("image").files[0];
     const fileInputContainer = document.querySelector(".fileInputContainer");
+    
+    var etape1 = document.getElementsByClassName('etape1');
+    for(i = 0; i < etape1.length; i++) {
+        etape1[i].style.display = 'none';
+    }
 
-    fileInputContainer.innerHTML = "";
     const preview = document.createElement("img");
+    preview.setAttribute('style', "height: 200px");
     fileInputContainer.appendChild(preview);
 
     const reader = new FileReader();
