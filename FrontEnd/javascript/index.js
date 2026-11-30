@@ -214,7 +214,7 @@ async function modalAddGallery() {
     fileInput.id = 'image';
     fileInput.accept = 'image/*';
     fileInput.classList.add('fileInput', 'etape1');
-    fileInput.setAttribute("onchange", "previewFile()");
+    fileInput.setAttribute("onchange", "previewFile('preview')");
 
     fileInputButton.appendChild(fileInput);
 
@@ -285,6 +285,11 @@ async function modalAddGallery() {
                 body: formData
             });
             if (response.ok) {
+                document.querySelector(".fileInput").value = "";
+                previewFile("clear");
+
+                getTitleInput.value = "";
+                getCategoryInput.selectedIndex = 0;
 
                 galleryUpdate("");
             } else {
@@ -294,29 +299,44 @@ async function modalAddGallery() {
     });
 }
 
-function previewFile() {
+function previewFile(type) {
     const file = document.getElementById("image").files[0];
     const fileInputContainer = document.querySelector(".fileInputContainer");
-    
     var etape1 = document.getElementsByClassName('etape1');
-    for(i = 0; i < etape1.length; i++) {
-        etape1[i].style.display = 'none';
+    
+    if(type === 'preview') {
+        for(i = 0; i < etape1.length; i++) {
+            etape1[i].style.display = 'none';
+        }
+    } else {
+        for(i = 0; i < etape1.length; i++) {
+            etape1[i].style.display = 'flex';
+        }
+        document.getElementById("imgPreview").style.display = 'none';
     }
+    if(type !== 'clear') {
+        if(document.getElementById("imgPreview") == null){
+            const preview = document.createElement("img");
+            preview.setAttribute('style', "height: 200px");
+            preview.setAttribute('id', "imgPreview");
+            fileInputContainer.appendChild(preview);
+        } else {
+            document.getElementById("imgPreview").style.display = 'flex';
+        }
 
-    const preview = document.createElement("img");
-    preview.setAttribute('style', "height: 200px");
-    fileInputContainer.appendChild(preview);
+        const previewImg = document.getElementById("imgPreview");
 
-    const reader = new FileReader();
+        const reader = new FileReader();
 
-    reader.addEventListener(
-        "load",
-        () => {
-            preview.src = reader.result;
-        },
-        false,
-    );
-    if (file) {
-        reader.readAsDataURL(file);
+        reader.addEventListener(
+            "load",
+            () => {
+                previewImg.src = reader.result;
+            },
+            false,
+        );
+        if (file) {
+            reader.readAsDataURL(file);
+        }
     }
 }
