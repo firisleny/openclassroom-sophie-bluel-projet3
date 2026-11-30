@@ -32,7 +32,8 @@ function logout() {
 async function getGallery() {
     const response = await fetch('http://localhost:5678/api/works');
     const data = await response.json();
-    return data;
+    localStorage.setItem("galleryData", JSON.stringify(data));
+    return "sync";
 }
 
 // Récupération des catégorie pour crée les bouton de filtre de gallerie
@@ -42,8 +43,8 @@ async function filtreButtonGenerator() {
 
     filtreButton = document.createElement('a');
     filtreButton.textContent = "Tous";
-    filtreButton.id = `buttonFiltre`;
-    filtreButton.href = `javascript:galleryUpdate("")`;
+    filtreButton.id = `buttonFiltreAll`;
+    filtreButton.href = `javascript:galleryUpdate("All")`;
 
     document.querySelector(".galleryFiltre").appendChild(filtreButton);
 
@@ -59,7 +60,15 @@ async function filtreButtonGenerator() {
 
 // Mise à jour de la galerie
 async function galleryUpdate(filtre) {
-    galleryData = await getGallery();
+    if(filtre == "" || localStorage.getItem("galleryData") === null) {
+        var getGalleryResponse = await getGallery();
+        if(getGalleryResponse != "sync"){
+            alert("Erreur de syncronisation de la gallerie");
+            return "Erreur de syncronisation de la gallerie";
+        }
+    }
+    const galleryData = JSON.parse(localStorage.getItem("galleryData")) || []
+
     const gallery = document.querySelector('.gallery');
     gallery.innerHTML = '';
 
@@ -67,10 +76,14 @@ async function galleryUpdate(filtre) {
     for(const child of document.querySelector(".galleryFiltre").children){
         child.classList.remove("buttonActive");
     }
-    document.getElementById(`buttonFiltre${filtre}`).classList.add("buttonActive");
+    if(filtre === "") {
+        document.getElementById(`buttonFiltreAll`).classList.add("buttonActive");
+    } else {
+        document.getElementById(`buttonFiltre${filtre}`).classList.add("buttonActive");
+    }
 
     galleryData.forEach(work => {
-        if(filtre == "" || filtre == work.categoryId){
+        if(filtre == "" || filtre == "All" || filtre == work.categoryId){
             const figure = document.createElement('figure');
             const img = document.createElement('img');
             img.src = work.imageUrl;
@@ -118,7 +131,14 @@ window.addEventListener('click', (event) => {
 
 // Modal de modification de la galerie
 async function modalEditGallery() {
-    var galleryData = await getGallery();
+    if(localStorage.getItem("galleryData") === null) {
+        var getGalleryResponse = await getGallery();
+        if(getGalleryResponse != "sync"){
+            alert("Erreur de syncronisation de la gallerie");
+            return "Erreur de syncronisation de la gallerie";
+        }
+    }
+    const galleryData = JSON.parse(localStorage.getItem("galleryData")) || []
 
     // Supprésion de bouton retour a l'édition de la gallery car on y est déja
     returnEditGalleryButton = document.getElementById('returnEditGalleryButton');
