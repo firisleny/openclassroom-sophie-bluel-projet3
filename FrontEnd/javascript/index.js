@@ -285,6 +285,16 @@ async function modalAddGallery() {
     addButton.textContent = 'Valider';
     modalBody.appendChild(addButton);
 
+    addButton.disabled = true;
+
+    const AddButtonUpdate = () => {
+        addButton.disabled = !(fileInput.files.length > 0 && titleInput.value.trim() !== '' && categorySelect.value !== '');
+    };
+
+    fileInput.addEventListener('change', AddButtonUpdate);
+    titleInput.addEventListener('input', AddButtonUpdate);
+    categorySelect.addEventListener('change', AddButtonUpdate);
+
     addButton.addEventListener('click', async () => {
         const token = sessionStorage.getItem('token');
         if (token) {
@@ -313,6 +323,7 @@ async function modalAddGallery() {
                 getCategoryInput.selectedIndex = 0;
 
                 galleryUpdate("");
+                AddButtonUpdate("");
             } else {
                 console.error('Erreur lors de l\'ajout dans la galerie');
             }

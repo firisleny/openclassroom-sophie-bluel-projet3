@@ -415,6 +415,11 @@ footer nav ul {
 	padding: 1rem;
 }
 
+.modal-body button:disabled {
+        background-color: #A7A7A7;
+        cursor: not-allowed;
+}
+
 .modal-body-gallery span {
 	height: 5rem;
 	width: 4rem;
