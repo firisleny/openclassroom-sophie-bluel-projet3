@@ -224,7 +224,8 @@ async function modalAddGallery() {
 
     fileInputContainer.innerHTML = '<i class="fa-regular fa-image etape1"></i>';
 
-    const fileInputButton = document.createElement('button');
+    const fileInputButton = document.createElement('label');
+    fileInputButton.setAttribute("for", "image");
     fileInputButton.innerHTML = '<i class="fa-solid fa-plus"></i> Ajouter photo';
     fileInputButton.classList.add('etape1');
 

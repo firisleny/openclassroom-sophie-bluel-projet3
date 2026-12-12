@@ -477,7 +477,8 @@ footer nav ul {
 	margin-bottom: 1rem;
 }
 
-.fileInputContainer button {
+.fileInputContainer label {
+	position: relative;
 	z-index: 0;
 	background-color: #CBD6DC;
 	color: #56829A;
@@ -485,20 +486,32 @@ footer nav ul {
 	margin-bottom: 1rem;
 	display: flex;
 	justify-content: center;
+	font-family: 'Syne';
+	font-weight: 700;
+	margin : 2em auto ;
+	width: 180px;
+	text-align: center;
+	border-radius: 60px ;
+	border: none;
+	padding: 1rem;
 }
 
-.fileInputContainer button i {
+.fileInputContainer label i {
 	font-size: 1rem;
 	margin: 0;
 	margin-right: 0.5rem;
 }
 
-.fileInputContainer button input {
+.fileInputContainer label input {
 	z-index: 1;
 	opacity: 0;
 	position: absolute;
-	left: 52rem;
-	height: 3rem;
-	top: 24rem;
+	position: absolute;
+	top: 0;
+	height: 100%;
+	opacity: 0;
+	width: 100%;
+	left: 0;
 	cursor: pointer;
+	z-index: 1;
 }
