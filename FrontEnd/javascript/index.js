@@ -32,6 +32,12 @@ function logout() {
 async function getGallery() {
     const response = await fetch('http://localhost:5678/api/works');
     const data = await response.json();
+
+    if (!response.ok) {
+        alert("Erreur lors de la récupération de la galerie, veuillez réessayer plus tard.");
+        throw new Error('Erreur lors de la récupération de la galerie');
+    }
+
     localStorage.setItem("galleryData", JSON.stringify(data));
     return "sync";
 }
@@ -40,6 +46,11 @@ async function getGallery() {
 async function filtreButtonGenerator() {
     const categoriesResponse = await fetch('http://localhost:5678/api/categories');
     const categoriesData = await categoriesResponse.json();
+
+    if (!categoriesResponse.ok) {
+        alert("Erreur lors de la récupération des catégories, veuillez réessayer plus tard.");
+        throw new Error('Erreur lors de la récupération des catégories');
+    }
 
     filtreButton = document.createElement('a');
     filtreButton.textContent = "Tous";
@@ -180,7 +191,8 @@ async function modalEditGallery() {
                     span.remove();
                     galleryUpdate("");
                 } else {
-                    console.error('Erreur lors de la suppression dans la galerie');
+                    alert("Erreur lors de la suppression dans la galerie, veuillez réessayer plus tard.");
+                    throw new Error('Erreur lors de la suppression dans la galerie');
                 }
             }
         });
@@ -269,6 +281,11 @@ async function modalAddGallery() {
     const categoriesResponse = await fetch('http://localhost:5678/api/categories');
     const categoriesData = await categoriesResponse.json();
 
+    if (!categoriesResponse.ok) {
+        alert("Erreur lors de la récupération des catégories, veuillez réessayer plus tard.");
+        throw new Error('Erreur lors de la récupération des catégories');
+    }
+
     categoriesData.forEach(category => {
         const option = document.createElement('option');
         option.value = category.id;
@@ -325,7 +342,8 @@ async function modalAddGallery() {
                 galleryUpdate("");
                 AddButtonUpdate("");
             } else {
-                console.error('Erreur lors de l\'ajout dans la galerie');
+                alert("Erreur lors de l'ajout dans la galerie, veuillez réessayer plus tard.");
+                throw new Error('Erreur lors de l\'ajout dans la galerie');
             }
         }
     });
